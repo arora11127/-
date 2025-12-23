@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄语学习助手 | Русский Учебник</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        :root {
+            --primary: #1a365d; /* 深蓝主色 */
+            --secondary: #e6b89c; /* 浅金辅助色 */
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --border: #dee2e6;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* 头部样式 */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .logo-text span {
+            color: var(--secondary);
+        }
+        .user-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: #d8a88a;
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        /* 导航样式 */
+        nav {
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-list {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+        .nav-item {
+            padding: 0.5rem 1rem;
+            margin: 0 0.2rem;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .nav-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        .nav-item:hover:not(.active) {
+            background-color: var(--light);
+        }
+        /* 主内容区 */
+        main {
+            padding: 2rem 0;
+        }
+        .module {
+            display: none;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .module.active {
+            display: block;
+        }
+        .module-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        /* 初始设置弹窗 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+        }
+        .modal-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .modal-footer {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        /* 词汇模块样式 */
+        .vocab-level {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .level-btn {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+        }
+        .level-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        .vocab-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .word {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .pronounce {
+            color: #6c757d;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pronounce-btn {
+            background-color: var(--light);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .word-info {
+            margin-bottom: 1rem;
+        }
+        .word-info p {
+            margin-bottom: 0.5rem;
+        }
+        .vocab-exercise {
+            margin-top: 1.5rem;
+        }
+        .exercise-question {
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .option-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .option-item {
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover {
+            border-color: var(--primary);
+        }
+        .option-item.correct {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .option-item.wrong {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        .exercise-feedback {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 4px;
+            display: none;
+        }
+        .feedback-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+        .feedback-error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+        .vocab-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        /* 语法模块样式 */
+        .grammar-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+        }
+        .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        .grammar-content {
+            margin-bottom: 1.5rem;
+        }
+        .grammar-rule {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        .grammar-table th, .grammar-table td {
+            border: 1px solid var(--border);
+            padding: 0.8rem;
+            text-align: left;
+        }
+        .grammar-table th {
+            background-color: var(--light);
+        }
+        /* 发音模块样式 */
+        .alphabet-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .alphabet-item {
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .alphabet-char {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .record-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .record-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .record-status {
+            color: #6c757d;
+        }
+        /* 场景对话模块样式 */
+        .scene-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .scene-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .scene-item:hover {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        .scene-title {
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .dialog-content {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .dialog-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed var(--border);
+        }
+        .dialog-role {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .dialog-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .role-play {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        /* 辅助功能样式 */
+        .progress-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-item {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .check-in-btn {
+            background-color: var(--warning);
+            color: var(--dark);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+        /* 错题本样式 */
+        .error-list {
+            margin-top: 1.5rem;
+        }
+        .error-item {
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .module {
+                padding: 1.5rem 1rem;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .user-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            .word {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 初始设置弹窗 -->
+    <div class="modal" id="initModal">
+        <div class="modal-content">
+            <h3 class="modal-title">欢迎使用俄语学习助手 🇷🇺</h3>
+            <div class="form-group">
+                <label>选择你的学习阶段</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" name="level" id="level0" value="0" checked>
+                        <label for="level0">零基础</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="level" id="level1" value="1">
+                        <label for="level1">初级 (A1-A2)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="level" id="level2" value="2">
+                        <label for="level2">中级 (B1-B2)</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>选择你的学习目标</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" name="goal" id="goal0" value="0" checked>
+                        <label for="goal0">日常交流</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="goal" id="goal1" value="1">
+                        <label for="goal1">旅游出行</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="goal" id="goal2" value="2">
+                        <label for="goal2">考试备考</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="goal" id="goal3" value="3">
+                        <label for="goal3">商务职场</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="skipInit">跳过</button>
+                <button class="btn btn-primary" id="confirmInit">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNlNmI4OWMiLz4KPHBhdGggZD0iTTE1IDE1QzE1IDEwLjU4MTcgMTguNTgxNyA3IDIzIDdDMjcuNDE4MyA3IDMxIDEwLjU4MTcgMzEgMTVDMzEgMTkuNDE4MyAyNy40MTgzIDMzIDIzIDMzQzE4LjU4MTcgMzMgMTUgMTkuNDE4MyAxNSAxNVoiIGZpbGw9IiMxYTM2NWQiLz4KPC9zdmc+Cg==" alt="Logo">
+                <div class="logo-text">俄语学习助手 <span>| Русский Учебник</span></div>
+            </div>
+            <div class="user-controls">
+                <button class="btn btn-outline" id="progressBtn">学习进度</button>
+                <button class="btn btn-outline" id="errorBookBtn">错题本</button>
+                <button class="btn btn-primary" id="checkInBtn">每日打卡</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item active" data-module="vocab">词汇闯关 | Слова</li>
+                <li class="nav-item" data-module="grammar">语法练习 | Грамматика</li>
+                <li class="nav-item" data-module="pronounce">发音练习 | Произношение</li>
+                <li class="nav-item" data-module="dialog">场景对话 | Диалог</li>
+                <li class="nav-item" data-module="progress">学习进度 | Прогресс</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="container">
+        <!-- 词汇模块 -->
+        <div class="module active" id="vocab">
+            <h2 class="module-title">词汇闯关 | Слова</h2>
+            <div class="vocab-level">
+                <button class="level-btn active" data-level="A1">A1 (零基础)</button>
+                <button class="level-btn" data-level="A2">A2 (初级)</button>
+                <button class="level-btn" data-level="B1">B1 (中级)</button>
+                <button class="level-btn" data-level="B2">B2 (中高级)</button>
+            </div>
+            <div class="vocab-card">
+                <div class="word">привет</div>
+                <div class="pronounce">
+                    <button class="pronounce-btn" onclick="playPronounce()">🔊</button>
+                    [prʲɪˈvʲet]
+                </div>
+                <div class="word-info">
+                    <p><strong>词性：</strong>感叹词</p>
+                    <p><strong>释义：</strong>你好，嗨（非正式场合）</p>
+                    <p><strong>例句：</strong>Привет, как дела? | 你好，最近怎么样？</p>
+                </div>
+            </div>
+            <div class="vocab-exercise">
+                <div class="exercise-question">请选择「привет」的正确释义：</div>
+                <div class="option-list">
+                    <div class="option-item" onclick="checkAnswer(this, 'correct')">你好</div>
+                    <div class="option-item" onclick="checkAnswer(this, 'wrong')">再见</div>
+                    <div class="option-item" onclick="checkAnswer(this, 'wrong')">谢谢</div>
+                    <div class="option-item" onclick="checkAnswer(this, 'wrong')">对不起</div>
+                </div>
+                <div class="exercise-feedback" id="feedback"></div>
+                <div class="vocab-controls">
+                    <button class="btn btn-outline">上一个单词</button>
+                    <button class="btn btn-primary">下一个单词</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 语法模块 -->
+        <div class="module" id="grammar">
+            <h2 class="module-title">语法练习 | Грамматика</h2>
+            <div class="grammar-categories">
+                <button class="category-btn active" data-category="noun">名词变格</button>
+                <button class="category-btn" data-category="verb">动词变位</button>
+                <button class="category-btn" data-category="adjective">形容词变格</button>
+            </div>
+            <div class="grammar-content">
+                <h3>俄语名词第一格（主格）用法</h3>
+                <div class="grammar-rule">
+                    <p>第一格（Именительный падеж）主要用于：</p>
+                    <ol>
+                        <li>作句子的主语，表示动作的执行者或主体；</li>
+                        <li>作名词性合成谓语的表语；</li>
+                        <li>呼语（称呼某人/某物）。</li>
+                    </ol>
+                    <p>示例：</p>
+                    <p>Мама готовит обед.（妈妈在做饭。）- 主语</p>
+                    <p>Это книга.（这是一本书。）- 表语</p>
+                    <p>Анна, пришли!（安娜，过来！）- 呼语</p>
+                </div>
+                <div class="grammar-table">
+                    <thead>
+                        <tr>
+                            <th>性别</th>
+                            <th>单数（第一格）</th>
+                            <th>复数（第一格）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>阳性</td>
+                            <td>стол (桌子)</td>
+                            <td>столы</td>
+                        </tr>
+                        <tr>
+                            <td>阴性</td>
+                            <td>книга (书)</td>
+                            <td>книги</td>
+                        </tr>
+                        <tr>
+                            <td>中性</td>
+                            <td>окно (窗户)</td>
+                            <td>окна</td>
+                        </tr>
+                    </tbody>
+                </div>
+                <div class="vocab-exercise">
+                    <div class="exercise-question">请选择「стол」的复数第一格形式：</div>
+                    <div class="option-list">
+                        <div class="option-item" onclick="checkAnswer(this, 'wrong')">стола</div>
+                        <div class="option-item" onclick="checkAnswer(this, 'correct')">столы</div>
+                        <div class="option-item" onclick="checkAnswer(this, 'wrong')">столу</div>
+                        <div class="option-item" onclick="checkAnswer(this, 'wrong')">столом</div>
+                    </div>
+                    <div class="exercise-feedback" id="grammarFeedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 发音模块 -->
+        <div class="module" id="pronounce">
+            <h2 class="module-title">发音练习 | Произношение</h2>
+            <p>点击字母旁的播放按钮听标准发音，可录音对比自己的发音哦～</p>
+            <div class="alphabet-list">
+                <div class="alphabet-item">
+                    <div class="alphabet-char">а</div>
+                    <div class="pronounce">[a]</div>
+                    <button class="pronounce-btn" style="margin-top: 0.5rem;" onclick="playPronounce()">🔊</button>
+                </div>
+                <div class="alphabet-item">
+                    <div class="alphabet-char">б</div>
+                    <div class="pronounce">[b]</div>
+                    <button class="pronounce-btn" style="margin-top: 0.5rem;" onclick="playPronounce()">🔊</button>
+                </div>
+                <div class="alphabet-item">
+                    <div class="alphabet-char">в</div>
+                    <div class="pronounce">[v]</div>
+                    <button class="pronounce-btn" style="margin-top: 0.5rem;" onclick="playPronounce()">🔊</button>
+                </div>
+                <div class="alphabet-item">
+                    <div class="alphabet-char">г</div>
+                    <div class="pronounce">[g]</div>
+                    <button class="pronounce-btn" style="margin-top: 0.5rem;" onclick="playPronounce()">🔊</button>
+                </div>
+                <div class="alphabet-item">
+                    <div class="alphabet-char">д</div>
+                    <div class="pronounce">[d]</div>
+                    <button class="pronounce-btn" style="margin-top: 0.5rem;" onclick="playPronounce()">🔊</button>
+                </div>
+            </div>
+            <div class="record-controls">
+                <button class="record-btn" id="recordBtn">开始录音</button>
+                <div class="record-status" id="recordStatus">未录音</div>
+                <button class="btn btn-outline" id="stopRecordBtn" disabled>停止录音</button>
+            </div>
+        </div>
+
+        <!-- 场景对话模块 -->
+        <div class="module" id="dialog">
+            <h2 class="module-title">场景对话 | Диалог</h2>
+            <div class="scene-list">
+                <div class="scene-item" data-scene="greeting">
+                    <div class="scene-title">日常寒暄</div>
+                    <div class="scene-desc">Приветствие и попрощание</div>
+                </div>
+                <div class="scene-item" data-scene="restaurant">
+                    <div class="scene-title">餐厅点餐</div>
+                    <div class="scene-desc">Заказ в ресторане</div>
+                </div>
+                <div class="scene-item" data-scene="shopping">
+                    <div class="scene-title">购物</div>
+                    <div class="scene-desc">Покупки</div>
+                </div>
+                <div class="scene-item" data-scene="airport">
+                    <div class="scene-title">机场出行</div>
+                    <div class="scene-desc">В аэропорту</div>
+                </div>
+            </div>
+            <div class="dialog-content">
+                <div class="dialog-item">
+                    <div class="dialog-role">Аня：</div>
+                    <div class="dialog-text">
+                        <button class="pronounce-btn" onclick="playPronounce()">🔊</button>
+                        Привет, Петя! Как дела?
+                    </div>
+                    <div class="dialog-text" style="margin-top: 0.5rem; color: #6c757d;">
+                        你好，彼得！最近怎么样？
+                    </div>
+                </div>
+                <div class="dialog-item">
+                    <div class="dialog-role">Петя：</div>
+                    <div class="dialog-text">
+                        <button class="pronounce-btn" onclick="playPronounce()">🔊</button>
+                        Привет, Аня! У меня всё хорошо, спасибо. А у тебя?
+                    </div>
+                    <div class="dialog-text" style="margin-top: 0.5rem; color: #6c757d;">
+                        你好，安娜！我一切都好，谢谢。你呢？
+                    </div>
+                </div>
+                <div class="dialog-item">
+                    <div class="dialog-role">Аня：</div>
+                    <div class="dialog-text">
+                        <button class="pronounce-btn" onclick="playPronounce()">🔊</button>
+                        У меня тоже всё отлично! Пока!
+                    </div>
+                    <div class="dialog-text" style="margin-top: 0.5rem; color: #6c757d;">
+                        我也非常好！再见！
+                    </div>
+                </div>
+                <div class="dialog-item">
+                    <div class="dialog-role">Петя：</div>
+                    <div class="dialog-text">
+                        <button class="pronounce-btn" onclick="playPronounce()">🔊</button>
+                        Пока, Аня! До встречи!
+                    </div>
+                    <div class="dialog-text" style="margin-top: 0.5rem; color: #6c757d;">
+                        再见，安娜！下次见！
+                    </div>
+                </div>
+            </div>
+            <div class="role-play">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">角色扮演 | Ролевая игра</h3>
+                <div class="exercise-question">请选择你要扮演的角色，然后说出对应的回应：</div>
+                <div class="radio-group" style="margin: 1rem 0;">
+                    <div class="radio-item">
+                        <input type="radio" name="role" id="role1" value="anya" checked>
+                        <label for="role1">Аня</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="role" id="role2" value="petya">
+                        <label for="role2">Петя</label>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="rolePlayBtn">开始对话</button>
+            </div>
+        </div>
+
+        <!-- 学习进度模块 -->
+        <div class="module" id="progress">
+            <h2 class="module-title">学习进度 | Прогресс</h2>
+            <div class="progress-section">
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="learnedWords">12</div>
+                        <div class="stat-label">已学单词</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="learnedGrammar">3</div>
+                        <div class="stat-label">已学语法点</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="studyTime">45</div>
+                        <div class="stat-label">今日学习时长(分钟)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="checkInDays">5</div>
+                        <div class="stat-label">连续打卡天数</div>
+                    </div>
+                </div>
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">本周学习趋势</h3>
+                <div style="height: 200px; background-color: var(--light); border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #6c757d;">
+                    学习趋势图表（模拟）
+                </div>
+                <button class="check-in-btn" id="progressCheckInBtn">今日打卡</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 存储学习数据
+        let studyData = {
+            learnedWords: 12,
+            learnedGrammar: 3,
+            studyTime: 45,
+            checkInDays: 5,
+            checkedInToday: false,
+            errorQuestions: []
+        };
+
+        // 初始弹窗控制
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查是否首次访问（本地存储）
+            const isFirstVisit = localStorage.getItem('russianLearnerFirstVisit') || 'true';
+            if (isFirstVisit === 'true') {
+                document.getElementById('initModal').style.display = 'flex';
+                localStorage.setItem('russianLearnerFirstVisit', 'false');
+            }
+
+            // 初始设置确认
+            document.getElementById('confirmInit').addEventListener('click', function() {
+                const level = document.querySelector('input[name="level"]:checked').value;
+                const goal = document.querySelector('input[name="goal"]:checked').value;
+                localStorage.setItem('studyLevel', level);
+                localStorage.setItem('studyGoal', goal);
+                document.getElementById('initModal').style.display = 'none';
+                alert('已根据你的选择优化学习内容！');
+            });
+
+            // 跳过初始设置
+            document.getElementById('skipInit').addEventListener('click', function() {
+                document.getElementById('initModal').style.display = 'none';
+            });
+
+            // 导航切换
+            const navItems = document.querySelectorAll('.nav-item');
+            const modules = document.querySelectorAll('.module');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 移除所有active
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    modules.forEach(mod => mod.classList.remove('active'));
+                    // 添加active
+                    this.classList.add('active');
+                    const moduleId = this.getAttribute('data-module');
+                    document.getElementById(moduleId).classList.add('active');
+                });
+            });
+
+            // 词汇级别切换
+            const levelBtns = document.querySelectorAll('.level-btn');
+            levelBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    levelBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // 可添加加载对应级别词汇逻辑
+                });
+            });
+
+            // 语法分类切换
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // 可添加加载对应语法内容逻辑
+                });
+            });
+
+            // 场景对话切换
+            const sceneItems = document.querySelectorAll('.scene-item');
+            sceneItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 可添加加载对应场景对话逻辑
+                    alert(`已切换到【${this.querySelector('.scene-title').textContent}】场景`);
+                });
+            });
+
+            // 打卡功能
+            const checkInButtons = [
+                document.getElementById('checkInBtn'),
+                document.getElementById('progressCheckInBtn')
+            ];
+            
+            checkInButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (studyData.checkedInToday) {
+                        alert('你今天已经打卡过啦！');
+                        return;
+                    }
+                    studyData.checkedInToday = true;
+                    studyData.checkInDays += 1;
+                    document.getElementById('checkInDays').textContent = studyData.checkInDays;
+                    alert(`打卡成功！已连续打卡${studyData.checkInDays}天 🎉`);
+                    this.textContent = '已打卡';
+                    this.disabled = true;
+                    this.style.backgroundColor = '#6c757d';
+                });
+            });
+
+            // 错题本按钮
+            document.getElementById('errorBookBtn').addEventListener('click', function() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                modules.forEach(mod => mod.classList.remove('active'));
+                // 模拟打开错题本
+                alert('错题本功能：\n1. привет 释义选择错误\n2. стол 复数第一格选择错误');
+            });
+
+            // 进度按钮
+            document.getElementById('progressBtn').addEventListener('click', function() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                modules.forEach(mod => mod.classList.remove('active'));
+                document.querySelector('.nav-item[data-module="progress"]').classList.add('active');
+                document.getElementById('progress').classList.add('active');
+            });
+
+            // 录音功能模拟
+            const recordBtn = document.getElementById('recordBtn');
+            const stopRecordBtn = document.getElementById('stopRecordBtn');
+            const recordStatus = document.getElementById('recordStatus');
+            
+            recordBtn.addEventListener('click', function() {
+                this.disabled = true;
+                stopRecordBtn.disabled = false;
+                recordStatus.textContent = '正在录音...';
+                recordStatus.style.color = 'var(--danger)';
+            });
+            
+            stopRecordBtn.addEventListener('click', function() {
+                this.disabled = true;
+                recordBtn.disabled = false;
+                recordStatus.textContent = '录音完成（模拟对比：发音基本正确，重音位置需调整）';
+                recordStatus.style.color = 'var(--success)';
+            });
+
+            // 角色扮演按钮
+            document.getElementById('rolePlayBtn').addEventListener('click', function() {
+                const selectedRole = document.querySelector('input[name="role"]:checked').value;
+                let rolePrompt = '';
+                if (selectedRole === 'anya') {
+                    rolePrompt = '请说出：Привет, Петя! Как дела?（你好，彼得！最近怎么样？）';
+                } else {
+                    rolePrompt = '请说出：Привет, Аня! У меня всё хорошо, спасибо. А у тебя?（你好，安娜！我一切都好，谢谢。你呢？）';
+                }
+                alert(`角色扮演开始！\n${rolePrompt}`);
+            });
+        });
+
+        // 播放发音（模拟）
+        function playPronounce() {
+            alert('播放标准发音（模拟）');
+            // 实际项目中可接入TTS API，如Google Text-to-Speech
+        }
+
+        // 检查答案
+        function checkAnswer(element, type) {
+            // 重置所有选项
+            const options = element.parentElement.querySelectorAll('.option-item');
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+            });
+            
+            // 标记当前选项
+            element.classList.add(type);
+            
+            // 显示反馈
+            const feedback = element.closest('.vocab-exercise').querySelector('.exercise-feedback');
+            feedback.style.display = 'block';
+            
+            if (type === 'correct') {
+                feedback.className = 'exercise-feedback feedback-success';
+                feedback.textContent = '回答正确！🎉';
+                // 更新学习数据
+                studyData.learnedWords += 1;
+                document.getElementById('learnedWords').textContent = studyData.learnedWords;
+            } else {
+                feedback.className = 'exercise-feedback feedback-error';
+                feedback.textContent = '回答错误 😞，正确答案是：' + element.parentElement.querySelector('.option-item').textContent;
+                // 添加到错题本
+                const question = element.closest('.vocab-exercise').querySelector('.exercise-question').textContent;
+                studyData.errorQuestions.push(question);
+            }
+        }
+    </script>
+</body>
+</html>
